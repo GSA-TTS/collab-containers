@@ -43,6 +43,7 @@ yq = "4.43.1"                 # YAML query and manipulation
 # Container/registry tools
 #docker = "27.0.0"  # Not available in mise registry             # Docker CLI (for local builds)
 cosign = "2.2.2"              # Container image signing and verification (SLSA provenance)
+git-cliff = "2.14.2"          # Conventional-commit changelog and release notes (cliff.toml)
 
 
 # ============================================================================
@@ -388,6 +389,33 @@ echo "✓ Full cleanup complete"
 # ============================================================================
 # CI/CD HELPERS
 # ============================================================================
+
+"launch:app" = """
+#!/bin/bash
+set -euo pipefail
+# Usage: mise run launch:app <app> [hostname]
+# Pushes <app>/manifest.yml. hostname overrides the route under app.cloud.gov
+# (default: the app name) and is passed as a cf var, so no route is committed.
+app="${1:?Usage: mise run launch:app <app> [hostname]}"
+hostname="${2:-$app}"
+manifest="${app}/manifest.yml"
+[[ -f "$manifest" ]] || { echo "No manifest at $manifest"; exit 1; }
+cf target >/dev/null 2>&1 && cf oauth-token >/dev/null 2>&1 || { echo "Not logged in. Run: cf login -a https://api.fr.cloud.gov --sso"; exit 1; }
+echo "Launching $app at https://${hostname}.app.cloud.gov in $(cf target | awk '/^org:/{o=$2} /^space:/{s=$2} END{print o"/"s}')"
+cf push -f "$manifest" --var hostname="$hostname" --strategy rolling
+"""
+
+"release:notes" = """
+#!/bin/bash
+set -euo pipefail
+# Usage: mise run release:notes <version>   (e.g. 0.1.0; writes RELEASE_NOTES.md)
+version="${1:?Usage: mise run release:notes <version without v>}"
+tag="v${version}"
+previous=$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || true)
+range="${previous:+${previous}..}HEAD"
+git-cliff --config cliff.toml --tag "$tag" --unreleased --strip header "$range" > RELEASE_NOTES.md
+echo "✓ Release notes written to RELEASE_NOTES.md (range: $range)"
+"""
 
 "ci:pre-release-check" = """
 #!/bin/bash
