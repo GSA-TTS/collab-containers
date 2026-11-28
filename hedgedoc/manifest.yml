@@ -7,12 +7,12 @@ applications:
     docker:
       image: quay.io/hedgedoc/hedgedoc:1.10.8
     routes:
-      - route: hedgedoc.app.cloud.gov
+      - route: ((hostname)).app.cloud.gov
     env:
       CMD_ALLOW_ORIGIN: "*"
       CMD_ALLOW_ANONYMOUS: "false"
       CMD_DB_DIALECT: "postgres"
-      CMD_DOMAIN: "hedgedoc.app.cloud.gov"
+      CMD_DOMAIN: "((hostname)).app.cloud.gov"
       CMD_EMAIL: "false"
       CMD_LOGLEVEL: "debug"
       CMD_OAUTH2_AUTHORIZATION_URL: "https://login.fr.cloud.gov/oauth/authorize"
