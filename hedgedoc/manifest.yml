@@ -9,12 +9,15 @@ applications:
     routes:
       - route: ((hostname)).app.cloud.gov
     env:
-      CMD_ALLOW_ORIGIN: "*"
+      CMD_ALLOW_ORIGIN: "((hostname)).app.cloud.gov"
       CMD_ALLOW_ANONYMOUS: "false"
+      CMD_ALLOW_ANONYMOUS_EDITS: "false"
+      CMD_ALLOW_EMAIL_REGISTER: "false"
+      CMD_DEFAULT_PERMISSION: "limited"
       CMD_DB_DIALECT: "postgres"
       CMD_DOMAIN: "((hostname)).app.cloud.gov"
       CMD_EMAIL: "false"
-      CMD_LOGLEVEL: "debug"
+      CMD_LOGLEVEL: "info"
       CMD_OAUTH2_AUTHORIZATION_URL: "https://login.fr.cloud.gov/oauth/authorize"
       CMD_OAUTH2_PROVIDERNAME: "cloud.gov"
       CMD_OAUTH2_SCOPE: "openid"
