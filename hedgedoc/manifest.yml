@@ -5,7 +5,7 @@ applications:
     disk_quota: 1G
     instances: 1
     docker:
-      image: quay.io/hedgedoc/hedgedoc:1.10.8
+      image: ghcr.io/gsa-tts/hedgedoc:v0.1.0
     routes:
       - route: ((hostname)).app.cloud.gov
     env:
