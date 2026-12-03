@@ -88,6 +88,14 @@ cf unmap-route hedgedoc app.cloud.gov --hostname hedgedoc
   - Signed-in users can still manually change an individual note's permission mode in the HedgeDoc UI to `editable` or `locked`, which allows anyone with that note's link to view it without signing in.
   - Authenticating via `login.fr.cloud.gov` with `CMD_OAUTH2_SCOPE: "openid"` permits any user with a valid cloud.gov UAA account unless restricted further via `CMD_OAUTH2_ROLES_CLAIM` / `CMD_OAUTH2_ACCESS_ROLE`.
 
+## Signing in as a GSA user
+
+The cloud.gov login page offers several identity providers. GSA staff should choose the **GSA** (`gsa.gov`) agency button, which signs in with GSA SecureAuth and their PIV. No Login.gov account is needed.
+
+Choosing **Login.gov** instead requires a Login.gov account with the PIV already linked. Without one, Login.gov shows "Your government employee ID is not connected to an account". Either go back and choose **GSA**, or sign in to Login.gov with email and password and add the PIV under the account's authentication methods.
+
+The first sign-in through either provider creates the HedgeDoc user. No separate sign-up step exists, because email registration is disabled.
+
 ## Manifest notes
 
 - `volume_mounts` for a `hedgedoc-data` NFS volume was removed from `manifest.yml`. The target space's marketplace has no volume/NFS service broker, and this mount is only used for local file uploads — notes and the database are unaffected.
